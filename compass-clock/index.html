@@ -1,1 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
 
+<style type="text/css">
+*{margin:0;padding:0}html,
+body{width:100%;height:100%;
+background-color:#B2E6D6;overflow:hidden}
+#clock{position:relative;width:100%;height:100%;background:#B2E6D6}
+.label{display:inline-block;color:#4d4d4d;text-align:center;
+padding:0 4px;font-size:16px;transition:left 1s,top 1s;transform-origin:0% 0%}
+</style>
+<script type="text/javascript" language="javascript">
+	var monthText=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+	var dayText=["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th","13th","14th","15th","16th","17th","18th","19th","20th","21st","22nd","23rd","24th","25th","26th","27th","28th","29th","30th","31st"];
+	var weekText=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+	var hourText=["0h","1h","2h","3h","4h","5h","6h","7h","8h","9h","10h","11h","12h","13h","14h","15h","16h","17h","18h","19h","20h","21h","22h","23h"];
+	var minuteText=["0m","1m","2m","3m","4m","5m","6m","7m","8m","9m","10m","11m","12m","13m","14m","15m","16m","17m","18m","19m","20m","21m","22m","23m","24m","25m","26m","27m","28m","29m","30m","31m","32m","33m","34m","35m","36m","37m","38m","39m","40m","41m","42m","43m","44m","45m","46m","47m","48m","49m","50m","51m","52m","53m","54m","55m","56m","57m","58m","59m"];
+	var secondsText=["0s","1s","2s","3s","4s","5s","6s","7s","8s","9s","10s","11s","12s","13s","14s","15s","16s","17s","18s","19s","20s","21s","22s","23s","24s","25s","26s","27s","28s","29s","30s","31s","32s","33s","34s","35s","36s","37s","38s","39s","40s","41s","42s","43s","44s","45s","46s","47s","48s","49s","50s","51s","52s","53s","54s","55s","56s","57s","58s","59s"];
+	var clock;var monthList=[];var dayList=[];var weekList=[];var hourList=[];var minuteList=[];var secondsList=[];var isCircle=false;
+	var textSet=[[monthText,monthList],[dayText,dayList],[weekText,weekList],[hourText,hourList],[minuteText,minuteList],[secondsText,secondsList]];
+	window.onload=function(){init();setInterval(function(){runTime();},100);changePosition();setTimeout(function(){changeCircle();},2000);}
+	function init(){clock=document.getElementById('clock');for(var i=0;i<textSet.length;i++){for(var j=0;j<textSet[i][0].length;j++){var temp=createLabel(textSet[i][0][j]);
+	clock.appendChild(temp);textSet[i][1].push(temp);}}}
+	function createLabel(text){var div=document.createElement('div');div.classList.add('label');div.innerText=text;return div;}
+	function runTime(){var now=new Date();var month=now.getMonth();var day=now.getDate();var week=now.getDay();var hour=now.getHours();
+	var minute=now.getMinutes();var seconds=now.getSeconds();initStyle();var nowValue=[month,day-1,week,hour,minute,seconds];
+	for(var i=0;i<nowValue.length;i++){var num=nowValue[i];textSet[i][1][num].style.color='yellow';}
+	if(isCircle){var widthMid=document.body.clientWidth/2;var heightMid=document.body.clientHeight/2;
+	for(var i=0;i<textSet.length;i++){for(var j=0;j<textSet[i][0].length;j++){var r=(i+1)*30+20*i;var deg=360/textSet[i][1].length*(j-nowValue[i]);
+	var x=r*Math.sin(deg*Math.PI/180)+widthMid;var y=heightMid-r*Math.cos(deg*Math.PI/180);var temp=textSet[i][1][j];temp.style.transform='rotate('+(-90+deg)+'deg)';
+	temp.style.left=x+'px';temp.style.top=y+'px';}}}}
+	function initStyle(){var label=document.getElementsByClassName('label');for(var i=0;i<label.length;i++){label[i].style.color='#4d4d4d';}}
+	function changePosition(){for(let i=0;i<textSet.length;i++){for(let j=0;j<textSet[i][1].length;j++){let tempX=textSet[i][1][j].offsetLeft+"px";
+	let tempY=textSet[i][1][j].offsetTop+"px";setTimeout(function(){textSet[i][1][j].style.position="absolute";textSet[i][1][j].style.left=tempX;textSet[i][1][j].style.top=tempY;},50);}}}
+	function changeCircle(){isCircle=true;clock.style.transform="rotate(90deg)";}
+	
+</script>
+
+<title> </title>
+
+<link rel="stylesheet" href="css/demo.css">
+
+</head>
+<body>
+
+<div id="clock"></div>
+
+<script src="js/demo.js"></script>
+
+</body>
+</html>
