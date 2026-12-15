@@ -363,9 +363,9 @@
           return { cls: 'tier-3', text: '😔唔，今天人品不太好呢...' };
         }
         if (score >= 10) {
-          return { cls: 'tier-2', text: '😨啊...不会吧...好差劲！(嫌弃...)' };
+          return { cls: 'tier-2', text: '😨啊..不会吧...好差劲！(嫌弃...)' };
         }
-        return { cls: 'tier-1', text: '💀啊...？个位数！？你可真差劲！(非常嫌弃...)' };
+        return { cls: 'tier-1', text: '💀啊..个位数？真差劲到透顶！(非常嫌弃...)' };
       }
 
       function revealLuck() {
@@ -387,7 +387,7 @@
           msgEl.classList.remove('hidden');
           msgEl.classList.add(tier.cls);
           msgEl.textContent = tier.text;
-          metaEl.textContent = '👉🏻请以第一次为结果，重复打开不能算数哦...';
+          metaEl.textContent = '👉🏻请以第一次结果为主，重复打开不算数哦...';
 
           // 数字滚动揭晓动画
           const duration = 580;
