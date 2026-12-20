@@ -336,13 +336,13 @@
         };
       }
 
-      // 截断正态分布采样：以 65 为中心，标准差 23（钟形平缓，不瘦高，0 和 100 概率较小）
+      // 截断正态分布采样：以 65 为中心，标准差 22（钟形平缓，不瘦高，0 和 100 概率较小）
       function getDailyScore(dateStr, deviceId) {
         const seeds = cyrb128(`${dateStr}|${deviceId}`);
         const rand = mulberry32(seeds[0]);
 
         const mean = 65;
-        const stdDev = 23;
+        const stdDev = 22;
 
         for (let attempt = 0; attempt < 200; attempt++) {
           // Box-Muller 变换生成标准正态分布
